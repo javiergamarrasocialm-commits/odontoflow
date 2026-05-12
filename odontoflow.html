@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OdontoFlow — Premium Dental SaaS</title>
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="OdontoFlow">
+<meta name="theme-color" content="#1a6cf6">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4f8;
+  --surface: rgba(255,255,255,0.85);
+  --surface2: rgba(255,255,255,0.6);
+  --border: rgba(180,200,220,0.35);
+  --border2: rgba(180,200,220,0.6);
+  --blue: #1a6cf6;
+  --blue2: #3b8bff;
+  --blue-light: #e8f0fe;
+  --blue-pale: #f0f6ff;
+  --navy: #0d2347;
+  --navy2: #1a3a6b;
+  --silver: #8fa3b8;
+  --text: #0d2347;
+  --text2: #4a6280;
+  --text3: #8fa3b8;
+  --success: #0db97e;
+  --warning: #f0a500;
+  --danger: #e85555;
+  --glass: rgba(255,255,255,0.72);
+  --glass-border: rgba(255,255,255,0.9);
+  --shadow: 0 8px 40px rgba(26,108,246,0.08), 0 2px 8px rgba(13,35,71,0.06);
+  --shadow2: 0 20px 60px rgba(26,108,246,0.12), 0 4px 16px rgba(13,35,71,0.08);
+  --radius: 16px;
+  --radius2: 12px;
+  --sidebar-w: 240px;
+  --header-h: 64px;
+  --font: 'DM Sans', sans-serif;
+  --font-serif: 'DM Serif Display', serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; font-family:var(--font); background:var(--bg); color:var(--text); overflow:hidden; }
+
+/* === BACKGROUND === */
+.app-bg {
+  position:fixed; inset:0; z-index:0;
+  background: linear-gradient(135deg, #e8f0fe 0%, #f0f4f8 40%, #e8f4f0 100%);
+}
+.app-bg::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 800px 600px at 20% 10%, rgba(26,108,246,0.07) 0%, transparent 70%),
+              radial-gradient(ellipse 600px 800px at 85% 80%, rgba(13,185,126,0.05) 0%, transparent 70%);
+}
+
+/* === LAYOUT === */
+.app { position:relative; z-index:1; display:flex; height:100vh; }
+
+/* === SIDEBAR === */
+.sidebar {
+  width:var(--sidebar-w); height:100vh; flex-shrink:0;
+  background:var(--glass); backdrop-filter:blur(24px);
+  border-right:1px solid var(--border);
+  display:flex; flex-direction:column;
+  padding:0; overflow:hidden;
+  box-shadow: 4px 0 24px rgba(26,108,246,0.06);
+}
+
+.sidebar-logo {
+  padding:20px 24px; display:flex; align-items:center; gap:10px;
+  border-bottom:1px solid var(--border);
+}
+.logo-icon {
+  width:34px; height:34px; background:var(--blue);
+  border-radius:10px; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 12px rgba(26,108,246,0.4);
+}
+.logo-icon svg { width:18px; height:18px; fill:none; stroke:#fff; stroke-width:2; }
+.logo-name { font-family:var(--font-serif); font-size:18px; color:var(--navy); letter-spacing:-0.3px; }
+.logo-badge { font-size:9px; background:var(--blue-light); color:var(--blue); padding:2px 6px; border-radius:4px; font-weight:500; letter-spacing:0.5px; margin-left:auto; }
+
+.sidebar-section { padding:20px 16px 8px; }
+.sidebar-section-label { font-size:9px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:var(--text3); padding:0 8px; margin-bottom:6px; }
+
+.nav-item {
+  display:flex; align-items:center; gap:10px; padding:9px 12px;
+  border-radius:var(--radius2); cursor:pointer;
+  transition:all 0.2s; color:var(--text2); font-size:13.5px; font-weight:400;
+  position:relative; margin-bottom:2px;
+}
+.nav-item:hover { background:rgba(26,108,246,0.07); color:var(--blue); }
+.nav-item.active {
+  background:var(--blue); color:#fff;
+  box-shadow:0 4px 16px rgba(26,108,246,0.35);
+}
+.nav-item.active .nav-icon { color:#fff; }
+.nav-item svg { width:17px; height:17px; flex-shrink:0; }
+.nav-badge { margin-left:auto; background:rgba(26,108,246,0.15); color:var(--blue); font-size:10px; font-weight:600; padding:2px 7px; border-radius:20px; }
+.nav-item.active .nav-badge { background:rgba(255,255,255,0.25); color:#fff; }
+
+.sidebar-footer {
+  margin-top:auto; padding:16px; border-top:1px solid var(--border);
+}
+.doctor-chip {
+  display:flex; align-items:center; gap:10px; padding:10px 12px;
+  background:var(--blue-pale); border-radius:var(--radius2); cursor:pointer;
+}
+.doctor-avatar {
+  width:32px; height:32px; border-radius:50%;
+  background:linear-gradient(135deg, var(--blue), var(--navy));
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:12px; font-weight:600; flex-shrink:0;
+}
+.doctor-info { flex:1; min-width:0; }
+.doctor-name { font-size:12.5px; font-weight:500; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.doctor-role { font-size:10px; color:var(--text3); }
+.doctor-status { width:7px; height:7px; background:var(--success); border-radius:50%; flex-shrink:0; }
+
+/* === MAIN === */
+.main { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+
+/* === HEADER === */
+.header {
+  height:var(--header-h); flex-shrink:0;
+  background:var(--glass); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; padding:0 28px; gap:16px;
+}
+.header-title { font-family:var(--font-serif); font-size:22px; color:var(--navy); }
+.header-subtitle { font-size:12px; color:var(--text3); margin-top:1px; }
+.header-spacer { flex:1; }
+.search-box {
+  display:flex; align-items:center; gap:8px;
+  background:rgba(255,255,255,0.7); border:1px solid var(--border2);
+  border-radius:24px; padding:8px 16px; width:220px;
+}
+.search-box svg { width:15px; height:15px; color:var(--text3); flex-shrink:0; }
+.search-box input { border:none; background:none; font-size:13px; color:var(--text); outline:none; width:100%; font-family:var(--font); }
+.search-box input::placeholder { color:var(--text3); }
+
+.header-btn {
+  width:38px; height:38px; border-radius:12px;
+  background:rgba(255,255,255,0.7); border:1px solid var(--border2);
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  transition:all 0.2s; position:relative;
+}
+.header-btn:hover { background:#fff; box-shadow:var(--shadow); }
+.header-btn svg { width:17px; height:17px; color:var(--text2); }
+.notif-dot { position:absolute; top:8px; right:8px; width:6px; height:6px; background:var(--blue); border-radius:50%; border:2px solid #fff; }
+
+/* === CONTENT === */
+.content { flex:1; overflow-y:auto; padding:24px 28px; }
+.content::-webkit-scrollbar { width:4px; }
+.content::-webkit-scrollbar-track { background:transparent; }
+.content::-webkit-scrollbar-thumb { background:rgba(26,108,246,0.2); border-radius:4px; }
+
+/* === SCREEN: DASHBOARD === */
+.screen { display:none; animation:fadeIn 0.3s ease; }
+.screen.active { display:block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px; }
+
+.kpi-card {
+  background:var(--glass); backdrop-filter:blur(20px);
+  border:1px solid var(--glass-border); border-radius:var(--radius);
+  padding:20px 22px; box-shadow:var(--shadow);
+  transition:all 0.25s; cursor:default;
+}
+.kpi-card:hover { transform:translateY(-2px); box-shadow:var(--shadow2); }
+.kpi-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.kpi-icon { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; }
+.kpi-icon svg { width:20px; height:20px; }
+.kpi-icon.blue { background:rgba(26,108,246,0.12); color:var(--blue); }
+.kpi-icon.green { background:rgba(13,185,126,0.12); color:var(--success); }
+.kpi-icon.amber { background:rgba(240,165,0,0.12); color:var(--warning); }
+.kpi-icon.red { background:rgba(232,85,85,0.12); color:var(--danger); }
+.kpi-trend { font-size:11px; font-weight:500; padding:3px 8px; border-radius:6px; }
+.kpi-trend.up { background:rgba(13,185,126,0.12); color:var(--success); }
+.kpi-trend.down { background:rgba(232,85,85,0.1); color:var(--danger); }
+.kpi-value { font-size:28px; font-weight:300; color:var(--navy); letter-spacing:-1px; margin-bottom:4px; }
+.kpi-label { font-size:12px; color:var(--text3); }
+
+.dash-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:24px; }
+.dash-grid-2 { display:grid; grid-template-columns:2fr 1fr; gap:16px; }
+
+.card {
+  background:var(--glass); backdrop-filter:blur(20px);
+  border:1px solid var(--glass-border); border-radius:var(--radius);
+  padding:22px; box-shadow:var(--shadow);
+}
+.card.span2 { grid-column:span 2; }
+.card.span3 { grid-column:span 3; }
+.card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.card-title { font-size:14px; font-weight:500; color:var(--navy); }
+.card-action { font-size:12px; color:var(--blue); cursor:pointer; }
+
+/* === CHART BARS === */
+.mini-chart { display:flex; align-items:flex-end; gap:5px; height:64px; }
+.bar { flex:1; border-radius:4px 4px 0 0; min-height:4px; transition:all 0.3s; cursor:pointer; }
+.bar.blue { background:linear-gradient(to top, rgba(26,108,246,0.4), rgba(59,139,255,0.8)); }
+.bar.blue:hover { background:linear-gradient(to top, var(--blue), var(--blue2)); }
+.bar.green { background:linear-gradient(to top, rgba(13,185,126,0.3), rgba(13,185,126,0.7)); }
+.bar.green:hover { background:var(--success); }
+
+/* === APPOINTMENTS === */
+.appt-list { display:flex; flex-direction:column; gap:10px; }
+.appt-item {
+  display:flex; align-items:center; gap:12px; padding:12px 14px;
+  background:rgba(255,255,255,0.6); border:1px solid var(--border);
+  border-radius:var(--radius2); transition:all 0.2s; cursor:pointer;
+}
+.appt-item:hover { background:#fff; box-shadow:var(--shadow); }
+.appt-time { font-size:11px; font-weight:600; color:var(--blue); min-width:40px; }
+.appt-avatar { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; color:#fff; flex-shrink:0; }
+.appt-info { flex:1; }
+.appt-name { font-size:13px; font-weight:500; color:var(--navy); }
+.appt-type { font-size:11px; color:var(--text3); }
+.appt-status { font-size:10px; font-weight:500; padding:3px 8px; border-radius:6px; }
+.appt-status.confirmed { background:rgba(13,185,126,0.1); color:var(--success); }
+.appt-status.pending { background:rgba(240,165,0,0.1); color:var(--warning); }
+.appt-status.cancelled { background:rgba(232,85,85,0.1); color:var(--danger); }
+
+/* === PATIENTS === */
+.patient-table { width:100%; border-collapse:collapse; }
+.patient-table th { font-size:11px; font-weight:500; color:var(--text3); text-align:left; padding:8px 12px; border-bottom:1px solid var(--border); letter-spacing:0.5px; }
+.patient-table td { padding:12px 12px; font-size:13px; vertical-align:middle; border-bottom:1px solid rgba(180,200,220,0.15); }
+.patient-table tr:hover td { background:rgba(26,108,246,0.03); }
+.patient-row-avatar { display:flex; align-items:center; gap:10px; }
+.p-avatar { width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#fff; flex-shrink:0; }
+.p-name { font-weight:500; color:var(--navy); }
+.p-id { font-size:11px; color:var(--text3); }
+.p-badge { font-size:10px; padding:3px 8px; border-radius:6px; font-weight:500; display:inline-block; }
+.p-badge.implant { background:rgba(26,108,246,0.1); color:var(--blue); }
+.p-badge.ortho { background:rgba(13,185,126,0.1); color:var(--success); }
+.p-badge.general { background:rgba(143,163,184,0.15); color:var(--silver); }
+.p-badge.urgent { background:rgba(232,85,85,0.1); color:var(--danger); }
+.p-progress { display:flex; align-items:center; gap:8px; }
+.prog-bar { flex:1; height:4px; background:rgba(26,108,246,0.1); border-radius:2px; overflow:hidden; }
+.prog-fill { height:100%; border-radius:2px; background:linear-gradient(to right, var(--blue), var(--blue2)); }
+.prog-val { font-size:11px; color:var(--text2); min-width:28px; }
+
+/* === DENTAL CHART === */
+.dental-chart-container { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.tooth-row { display:flex; gap:4px; }
+.tooth {
+  width:32px; height:38px; border-radius:8px 8px 12px 12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; font-weight:600; cursor:pointer;
+  border:1.5px solid transparent; transition:all 0.2s;
+  flex-direction:column; gap:1px;
+}
+.tooth:hover { transform:scale(1.1); z-index:2; }
+.tooth.healthy { background:rgba(13,185,126,0.12); border-color:rgba(13,185,126,0.3); color:var(--success); }
+.tooth.treated { background:rgba(26,108,246,0.12); border-color:rgba(26,108,246,0.3); color:var(--blue); }
+.tooth.cavity { background:rgba(232,85,85,0.12); border-color:rgba(232,85,85,0.3); color:var(--danger); }
+.tooth.implant { background:rgba(240,165,0,0.12); border-color:rgba(240,165,0,0.3); color:var(--warning); }
+.tooth.missing { background:rgba(143,163,184,0.1); border-color:rgba(143,163,184,0.2); color:var(--text3); }
+.tooth-num { font-size:7px; opacity:0.7; }
+.tooth-row-label { font-size:9px; color:var(--text3); text-align:center; letter-spacing:1px; text-transform:uppercase; }
+.chart-divider { width:100%; height:1px; background:var(--border); position:relative; }
+.chart-divider::before { content:'MAXILAR'; position:absolute; left:50%; transform:translateX(-50%) translateY(-50%); background:var(--bg); padding:0 8px; font-size:8px; color:var(--text3); letter-spacing:2px; }
+.chart-legend { display:flex; gap:16px; margin-top:8px; }
+.leg-item { display:flex; align-items:center; gap:5px; font-size:10px; color:var(--text2); }
+.leg-dot { width:8px; height:8px; border-radius:2px; }
+
+/* === AI ASSISTANT === */
+.ai-chat { display:flex; flex-direction:column; height:420px; }
+.ai-messages { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding:4px 0; margin-bottom:16px; }
+.ai-messages::-webkit-scrollbar { width:3px; }
+.ai-messages::-webkit-scrollbar-thumb { background:rgba(26,108,246,0.2); border-radius:4px; }
+
+.msg { display:flex; gap:10px; animation:fadeIn 0.3s ease; }
+.msg.user { flex-direction:row-reverse; }
+.msg-avatar { width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:12px; font-weight:700; }
+.msg-avatar.ai { background:linear-gradient(135deg, var(--blue), var(--navy)); color:#fff; font-size:10px; }
+.msg-avatar.user { background:var(--blue-light); color:var(--blue); }
+.msg-bubble { max-width:75%; padding:11px 14px; border-radius:14px; font-size:13px; line-height:1.5; }
+.msg-bubble.ai { background:rgba(255,255,255,0.85); border:1px solid var(--border); color:var(--text); border-bottom-left-radius:4px; }
+.msg-bubble.user { background:var(--blue); color:#fff; border-bottom-right-radius:4px; }
+.ai-input-row { display:flex; gap:10px; }
+.ai-input {
+  flex:1; padding:11px 16px; border-radius:24px;
+  border:1px solid var(--border2); background:rgba(255,255,255,0.8);
+  font-family:var(--font); font-size:13px; color:var(--text); outline:none;
+  transition:all 0.2s;
+}
+.ai-input:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(26,108,246,0.1); }
+.ai-send {
+  width:40px; height:40px; border-radius:50%; background:var(--blue);
+  border:none; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:all 0.2s; box-shadow:0 4px 12px rgba(26,108,246,0.35);
+}
+.ai-send:hover { transform:scale(1.05); box-shadow:0 6px 20px rgba(26,108,246,0.5); }
+.ai-send svg { width:16px; height:16px; fill:none; stroke:#fff; stroke-width:2.5; }
+
+/* === CALENDAR === */
+.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+.cal-header-day { text-align:center; font-size:10px; font-weight:600; color:var(--text3); letter-spacing:1px; text-transform:uppercase; padding:6px 0; }
+.cal-day {
+  aspect-ratio:1; display:flex; align-items:center; justify-content:center;
+  border-radius:10px; font-size:13px; cursor:pointer; transition:all 0.2s;
+  position:relative; flex-direction:column; gap:2px;
+}
+.cal-day:hover { background:var(--blue-light); color:var(--blue); }
+.cal-day.today { background:var(--blue); color:#fff; font-weight:600; box-shadow:0 4px 12px rgba(26,108,246,0.35); }
+.cal-day.has-appt::after { content:''; position:absolute; bottom:4px; left:50%; transform:translateX(-50%); width:4px; height:4px; background:var(--success); border-radius:50%; }
+.cal-day.today.has-appt::after { background:#fff; }
+.cal-day.other-month { color:var(--text3); opacity:0.5; }
+
+/* === BILLING === */
+.invoice-list { display:flex; flex-direction:column; gap:10px; }
+.invoice-item {
+  display:flex; align-items:center; gap:14px; padding:14px 16px;
+  background:rgba(255,255,255,0.7); border:1px solid var(--border);
+  border-radius:var(--radius2); cursor:pointer; transition:all 0.2s;
+}
+.invoice-item:hover { background:#fff; box-shadow:var(--shadow); }
+.inv-icon { width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; }
+.inv-icon svg { width:18px; height:18px; }
+.inv-info { flex:1; }
+.inv-id { font-size:13px; font-weight:500; color:var(--navy); }
+.inv-patient { font-size:11px; color:var(--text3); }
+.inv-amount { font-size:16px; font-weight:500; color:var(--navy); }
+.inv-date { font-size:11px; color:var(--text3); text-align:right; }
+.inv-status { font-size:10px; font-weight:500; padding:3px 9px; border-radius:6px; }
+.inv-status.paid { background:rgba(13,185,126,0.1); color:var(--success); }
+.inv-status.pending { background:rgba(240,165,0,0.1); color:var(--warning); }
+
+/* === PATIENT PROFILE === */
+.profile-hero {
+  background:linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+  border-radius:var(--radius); padding:28px; color:#fff; margin-bottom:20px;
+  position:relative; overflow:hidden;
+}
+.profile-hero::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 80% 50%, rgba(26,108,246,0.4) 0%, transparent 70%);
+}
+.profile-hero-content { position:relative; z-index:1; display:flex; gap:20px; align-items:center; }
+.profile-big-avatar { width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg, var(--blue), var(--blue2)); display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:700; color:#fff; border:3px solid rgba(255,255,255,0.3); flex-shrink:0; }
+.profile-meta { flex:1; }
+.profile-name { font-family:var(--font-serif); font-size:26px; margin-bottom:4px; }
+.profile-id { font-size:12px; opacity:0.6; margin-bottom:12px; }
+.profile-tags { display:flex; gap:8px; flex-wrap:wrap; }
+.profile-tag { font-size:10px; padding:4px 10px; border-radius:6px; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.2); }
+.profile-stats { display:flex; gap:28px; }
+.p-stat { text-align:center; }
+.p-stat-val { font-size:22px; font-weight:300; }
+.p-stat-lab { font-size:10px; opacity:0.6; letter-spacing:1px; }
+
+/* === IMPLANT TRACKER === */
+.implant-timeline { display:flex; flex-direction:column; gap:0; }
+.implant-step { display:flex; gap:16px; align-items:flex-start; }
+.implant-line { display:flex; flex-direction:column; align-items:center; gap:0; }
+.implant-dot { width:14px; height:14px; border-radius:50%; border:2px solid; flex-shrink:0; margin-top:3px; }
+.implant-connector { width:2px; flex:1; min-height:32px; }
+.implant-content { flex:1; padding-bottom:24px; }
+.implant-title { font-size:13px; font-weight:500; color:var(--navy); margin-bottom:3px; }
+.implant-date { font-size:11px; color:var(--text3); margin-bottom:6px; }
+.implant-note { font-size:12px; color:var(--text2); line-height:1.5; }
+.implant-step.done .implant-dot { background:var(--success); border-color:var(--success); }
+.implant-step.done .implant-connector { background:rgba(13,185,126,0.25); }
+.implant-step.active .implant-dot { background:#fff; border-color:var(--blue); box-shadow:0 0 0 3px rgba(26,108,246,0.2); }
+.implant-step.active .implant-connector { background:rgba(26,108,246,0.15); }
+.implant-step.pending .implant-dot { background:#fff; border-color:var(--border2); }
+.implant-step.pending .implant-connector { background:var(--border); }
+.implant-step.pending .implant-title { color:var(--text3); }
+
+/* === ANALYTICS === */
+.analytics-big { display:flex; align-items:flex-end; gap:3px; height:80px; }
+.a-bar { flex:1; border-radius:3px 3px 0 0; transition:all 0.3s; cursor:pointer; opacity:0.7; }
+.a-bar:hover { opacity:1; transform:scaleY(1.05); transform-origin:bottom; }
+.month-labels { display:flex; gap:3px; margin-top:4px; }
+.month-label { flex:1; text-align:center; font-size:9px; color:var(--text3); }
+
+/* === SMILE TIMELINE === */
+.smile-timeline { display:flex; gap:12px; overflow-x:auto; padding-bottom:8px; }
+.smile-timeline::-webkit-scrollbar { height:3px; }
+.smile-timeline::-webkit-scrollbar-thumb { background:rgba(26,108,246,0.2); border-radius:4px; }
+.smile-phase { flex-shrink:0; width:120px; }
+.smile-img { width:100%; aspect-ratio:1; border-radius:12px; background:linear-gradient(135deg, #e8f0fe, #f0f6ff); display:flex; align-items:center; justify-content:center; margin-bottom:8px; border:2px solid transparent; transition:all 0.2s; cursor:pointer; }
+.smile-img:hover, .smile-img.active { border-color:var(--blue); }
+.smile-img svg { width:40px; height:40px; }
+.smile-date { font-size:10px; color:var(--text3); text-align:center; }
+.smile-progress { font-size:11px; font-weight:600; color:var(--blue); text-align:center; }
+
+/* === LOGIN === */
+.login-screen {
+  position:fixed; inset:0; z-index:100;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg, #e8f0fe 0%, #f0f4f8 50%, #e8f4f0 100%);
+}
+.login-screen::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 900px 700px at 30% 20%, rgba(26,108,246,0.1) 0%, transparent 60%),
+              radial-gradient(ellipse 700px 900px at 80% 80%, rgba(13,185,126,0.07) 0%, transparent 60%);
+}
+.login-card {
+  position:relative; z-index:1;
+  background:rgba(255,255,255,0.88); backdrop-filter:blur(30px);
+  border:1px solid rgba(255,255,255,0.9); border-radius:24px;
+  padding:48px; width:420px; box-shadow:0 30px 80px rgba(26,108,246,0.15), 0 8px 24px rgba(13,35,71,0.08);
+}
+.login-logo { display:flex; align-items:center; gap:12px; margin-bottom:36px; }
+.login-logo-icon { width:44px; height:44px; background:var(--blue); border-radius:14px; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(26,108,246,0.4); }
+.login-logo-icon svg { width:22px; height:22px; fill:none; stroke:#fff; stroke-width:2; }
+.login-logo-name { font-family:var(--font-serif); font-size:24px; color:var(--navy); }
+.login-tagline { font-size:12px; color:var(--text3); }
+.login-title { font-family:var(--font-serif); font-size:28px; color:var(--navy); margin-bottom:6px; }
+.login-sub { font-size:13px; color:var(--text3); margin-bottom:32px; }
+.login-tabs { display:flex; gap:4px; background:var(--blue-pale); border-radius:10px; padding:4px; margin-bottom:28px; }
+.login-tab { flex:1; padding:8px; text-align:center; font-size:12px; font-weight:500; border-radius:8px; cursor:pointer; color:var(--text3); transition:all 0.2s; }
+.login-tab.active { background:#fff; color:var(--blue); box-shadow:0 2px 8px rgba(26,108,246,0.12); }
+.login-field { margin-bottom:16px; }
+.login-field label { font-size:11px; font-weight:500; color:var(--text2); letter-spacing:0.5px; display:block; margin-bottom:6px; }
+.login-field input {
+  width:100%; padding:12px 16px; border-radius:12px;
+  border:1.5px solid var(--border2); background:rgba(255,255,255,0.8);
+  font-family:var(--font); font-size:14px; color:var(--text); outline:none; transition:all 0.2s;
+}
+.login-field input:focus { border-color:var(--blue); box-shadow:0 0 0 4px rgba(26,108,246,0.1); }
+.login-btn {
+  width:100%; padding:14px; margin-top:8px; border-radius:12px;
+  background:var(--blue); border:none; color:#fff;
+  font-family:var(--font); font-size:14px; font-weight:500; cursor:pointer;
+  transition:all 0.25s; box-shadow:0 6px 20px rgba(26,108,246,0.4);
+  letter-spacing:0.3px;
+}
+.login-btn:hover { background:#1560e0; transform:translateY(-1px); box-shadow:0 8px 28px rgba(26,108,246,0.5); }
+.login-divider { display:flex; align-items:center; gap:12px; margin:20px 0; color:var(--text3); font-size:12px; }
+.login-divider::before, .login-divider::after { content:''; flex:1; height:1px; background:var(--border); }
+.login-social { width:100%; padding:12px; border-radius:12px; background:rgba(255,255,255,0.8); border:1.5px solid var(--border2); font-family:var(--font); font-size:13px; color:var(--text2); cursor:pointer; transition:all 0.2s; }
+.login-social:hover { border-color:var(--blue); color:var(--blue); }
+
+/* === BUTTONS === */
+.btn { padding:9px 18px; border-radius:10px; font-family:var(--font); font-size:13px; font-weight:500; cursor:pointer; transition:all 0.2s; border:none; display:inline-flex; align-items:center; gap:6px; }
+.btn svg { width:15px; height:15px; }
+.btn-primary { background:var(--blue); color:#fff; box-shadow:0 4px 14px rgba(26,108,246,0.35); }
+.btn-primary:hover { background:#1560e0; box-shadow:0 6px 20px rgba(26,108,246,0.5); transform:translateY(-1px); }
+.btn-secondary { background:rgba(255,255,255,0.8); border:1px solid var(--border2); color:var(--text2); }
+.btn-secondary:hover { background:#fff; box-shadow:var(--shadow); }
+.btn-ghost { background:transparent; color:var(--blue); }
+.btn-ghost:hover { background:var(--blue-light); }
+
+/* === TAGS === */
+.tag { font-size:10px; font-weight:500; padding:3px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:4px; }
+.tag svg { width:10px; height:10px; }
+.tag-blue { background:rgba(26,108,246,0.1); color:var(--blue); }
+.tag-green { background:rgba(13,185,126,0.1); color:var(--success); }
+.tag-amber { background:rgba(240,165,0,0.1); color:var(--warning); }
+.tag-red { background:rgba(232,85,85,0.1); color:var(--danger); }
+.tag-gray { background:rgba(143,163,184,0.15); color:var(--silver); }
+
+/* === PROGRESS RING === */
+.ring-container { position:relative; display:inline-flex; align-items:center; justify-content:center; }
+.ring-label { position:absolute; text-align:center; }
+.ring-pct { font-size:18px; font-weight:500; color:var(--navy); }
+.ring-sub { font-size:9px; color:var(--text3); }
+
+/* === MISC === */
+.section-title { font-family:var(--font-serif); font-size:20px; color:var(--navy); margin-bottom:4px; }
+.section-sub { font-size:12px; color:var(--text3); margin-bottom:20px; }
+.empty { text-align:center; padding:32px; color:var(--text3); font-size:13px; }
+.divider { height:1px; background:var(--border); margin:16px 0; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+.flex-row { display:flex; align-items:center; gap:10px; }
+.flex-between { display:flex; align-items:center; justify-content:space-between; }
+.mt4 { margin-top:16px; }
+.mt8 { margin-top:32px; }
+
+/* === MOBILE === */
+.bottom-nav {
+  display:none; position:fixed; bottom:0; left:0; right:0; z-index:50;
+  background:rgba(255,255,255,0.95); backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  padding:8px 0 env(safe-area-inset-bottom,8px);
+}
+.bottom-nav-items { display:flex; justify-content:space-around; }
+.bnav-item {
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:6px 12px; cursor:pointer; border-radius:10px;
+  color:var(--text3); transition:all 0.2s; min-width:56px;
+}
+.bnav-item.active { color:var(--blue); }
+.bnav-item svg { width:22px; height:22px; }
+.bnav-item span { font-size:9px; font-weight:500; letter-spacing:0.3px; }
+
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { display:none; }
+  .bottom-nav { display:block; }
+  .main { width:100%; }
+  .content { padding:16px; padding-bottom:80px; }
+  .header { padding:0 16px; }
+  .header-title { font-size:18px; }
+  .kpi-grid { grid-template-columns:repeat(2,1fr); gap:10px; }
+  .dash-grid { grid-template-columns:1fr; }
+  .dash-grid-2 { grid-template-columns:1fr; }
+  .grid2 { grid-template-columns:1fr; }
+  .grid3 { grid-template-columns:1fr; }
+  .card.span2, .card.span3 { grid-column:span 1; }
+  .search-box { display:none; }
+  .login-card { width:92%; padding:32px 24px; }
+  .profile-hero-content { flex-direction:column; text-align:center; }
+  .profile-stats { justify-content:center; }
+  .kpi-value { font-size:22px; }
+  .patient-table thead { display:none; }
+  .patient-table td { display:block; padding:4px 12px; }
+  .patient-table td:first-child { padding-top:12px; }
+  .patient-table td:last-child { padding-bottom:12px; }
+  .patient-table tr { border-bottom:1px solid var(--border); display:block; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      </div>
+      <div>
+        <div class="login-logo-name">OdontoFlow</div>
+        <div class="login-tagline">Premium Dental SaaS</div>
+      </div>
+    </div>
+    <div class="login-title">Bienvenido</div>
+    <div class="login-sub">Ingresa a tu plataforma dental</div>
+    <div class="login-tabs">
+      <div class="login-tab active">Doctor</div>
+      <div class="login-tab" onclick="setLoginTab(this)">Paciente</div>
+      <div class="login-tab" onclick="setLoginTab(this)">Admin</div>
+    </div>
+    <div class="login-field">
+      <label>CORREO ELECTRÓNICO</label>
+      <input type="email" placeholder="doctor@clinica.com" value="dr.garcia@odontoflow.com">
+    </div>
+    <div class="login-field">
+      <label>CONTRASEÑA</label>
+      <input type="password" placeholder="••••••••" value="••••••••">
+    </div>
+    <button class="login-btn" onclick="doLogin()">Ingresar a la plataforma</button>
+    <div class="login-divider">o continúa con</div>
+    <button class="login-social">Google Workspace</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app-bg"></div>
+<div class="app" id="appShell" style="display:none">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      </div>
+      <span class="logo-name">OdontoFlow</span>
+      <span class="logo-badge">PRO</span>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Principal</div>
+      <div class="nav-item active" onclick="navigate('dashboard',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" onclick="navigate('patients',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Pacientes
+        <span class="nav-badge">248</span>
+      </div>
+      <div class="nav-item" onclick="navigate('calendar',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Agenda
+        <span class="nav-badge">6</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Clínica</div>
+      <div class="nav-item" onclick="navigate('dental',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c-1.5 0-3 .8-4 2C6.5 5.5 6 7 6 9c0 2.5 1 4.5 1.5 6C8 17 8 18 7.5 20c-.3 1-.5 2 .5 2s2-1.5 2-3c0-.5.5-1 1-1s1 .5 1 1c0 1.5 1 3 2 3s.8-1 .5-2C14 18 14 17 14.5 15c.5-1.5 1.5-3.5 1.5-6 0-2-.5-3.5-2-5-1-1.2-2.5-2-2-2z"/></svg>
+        Odontograma
+      </div>
+      <div class="nav-item" onclick="navigate('implants',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Implantes
+      </div>
+      <div class="nav-item" onclick="navigate('billing',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Facturación
+      </div>
+      <div class="nav-item" onclick="navigate('analytics',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Analytics
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">IA & Herramientas</div>
+      <div class="nav-item" onclick="navigate('ai',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 1 8 8c0 5-6 12-8 12S4 15 4 10a8 8 0 0 1 8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+        Asistente IA
+        <span class="nav-badge">NEW</span>
+      </div>
+      <div class="nav-item" onclick="navigate('profile',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        Perfil Paciente
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="doctor-chip">
+        <div class="doctor-avatar">DG</div>
+        <div class="doctor-info">
+          <div class="doctor-name">Dr. García</div>
+          <div class="doctor-role">Odontólogo Gral.</div>
+        </div>
+        <div class="doctor-status"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="header">
+      <div>
+        <div class="header-title" id="pageTitle">Dashboard</div>
+        <div class="header-subtitle" id="pageSubtitle">Lunes, 11 de Mayo 2026</div>
+      </div>
+      <div class="header-spacer"></div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input placeholder="Buscar paciente, cita...">
+      </div>
+      <div class="header-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-dot"></span>
+      </div>
+      <div class="header-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="screen active" id="screen-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+              <span class="kpi-trend up">↑ 8%</span>
+            </div>
+            <div class="kpi-value">248</div>
+            <div class="kpi-label">Pacientes activos</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <span class="kpi-trend up">↑ 12%</span>
+            </div>
+            <div class="kpi-value">34</div>
+            <div class="kpi-label">Citas esta semana</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+              <span class="kpi-trend up">↑ 22%</span>
+            </div>
+            <div class="kpi-value">$14.2M</div>
+            <div class="kpi-label">Ingresos (mes)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+              <span class="kpi-trend down">↓ 3%</span>
+            </div>
+            <div class="kpi-value">5</div>
+            <div class="kpi-label">Alertas médicas</div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Ingresos — últimos 12 meses</div>
+              <span class="tag tag-green">↑ 18% vs 2025</span>
+            </div>
+            <div class="analytics-big" id="revenueChart"></div>
+            <div class="month-labels" id="revenueLabels"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Tratamientos activos</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div><div class="flex-between" style="margin-bottom:4px"><span style="font-size:12px;color:var(--text2)">Implantes</span><span style="font-size:12px;font-weight:500">18</span></div><div style="height:6px;background:rgba(26,108,246,0.1);border-radius:3px;overflow:hidden"><div style="height:100%;width:72%;background:linear-gradient(to right,var(--blue),var(--blue2));border-radius:3px"></div></div></div>
+              <div><div class="flex-between" style="margin-bottom:4px"><span style="font-size:12px;color:var(--text2)">Ortodoncia</span><span style="font-size:12px;font-weight:500">31</span></div><div style="height:6px;background:rgba(13,185,126,0.1);border-radius:3px;overflow:hidden"><div style="height:100%;width:55%;background:var(--success);border-radius:3px"></div></div></div>
+              <div><div class="flex-between" style="margin-bottom:4px"><span style="font-size:12px;color:var(--text2)">Blanqueamiento</span><span style="font-size:12px;font-weight:500">12</span></div><div style="height:6px;background:rgba(240,165,0,0.1);border-radius:3px;overflow:hidden"><div style="height:100%;width:40%;background:var(--warning);border-radius:3px"></div></div></div>
+              <div><div class="flex-between" style="margin-bottom:4px"><span style="font-size:12px;color:var(--text2)">Endodoncia</span><span style="font-size:12px;font-weight:500">7</span></div><div style="height:6px;background:rgba(232,85,85,0.1);border-radius:3px;overflow:hidden"><div style="height:100%;width:28%;background:var(--danger);border-radius:3px"></div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Satisfacción</div>
+            </div>
+            <div style="text-align:center;padding:8px 0">
+              <div style="font-size:44px;font-weight:300;color:var(--navy);letter-spacing:-2px">96%</div>
+              <div style="font-size:11px;color:var(--text3);margin-top:4px">Pacientes satisfechos</div>
+              <div style="display:flex;justify-content:center;gap:2px;margin-top:12px">
+                <span style="color:var(--warning);font-size:16px">★★★★★</span>
+              </div>
+              <div style="font-size:11px;color:var(--text3);margin-top:4px">4.9 / 5.0 · 312 reseñas</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-grid-2" style="margin-top:0">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Citas de hoy</div>
+              <button class="btn btn-primary" style="padding:6px 14px;font-size:12px">+ Nueva cita</button>
+            </div>
+            <div class="appt-list">
+              <div class="appt-item"><div class="appt-time">08:30</div><div class="appt-avatar" style="background:#1a6cf6">MR</div><div class="appt-info"><div class="appt-name">María Rodríguez</div><div class="appt-type">Revisión ortodoncia</div></div><span class="appt-status confirmed">Confirmada</span></div>
+              <div class="appt-item"><div class="appt-time">09:15</div><div class="appt-avatar" style="background:#0db97e">JS</div><div class="appt-info"><div class="appt-name">Juan Suárez</div><div class="appt-type">Implante — Fase 2</div></div><span class="appt-status confirmed">Confirmada</span></div>
+              <div class="appt-item"><div class="appt-time">10:00</div><div class="appt-avatar" style="background:#f0a500">AL</div><div class="appt-info"><div class="appt-name">Ana López</div><div class="appt-type">Limpieza y blanqueamiento</div></div><span class="appt-status pending">Pendiente</span></div>
+              <div class="appt-item"><div class="appt-time">11:30</div><div class="appt-avatar" style="background:#e85555">CP</div><div class="appt-info"><div class="appt-name">Carlos Peña</div><div class="appt-type">Consulta emergencia</div></div><span class="appt-status cancelled">Urgente</span></div>
+              <div class="appt-item"><div class="appt-time">14:00</div><div class="appt-avatar" style="background:#8b5cf6">LG</div><div class="appt-info"><div class="appt-name">Luisa García</div><div class="appt-type">Endodoncia — Molar #36</div></div><span class="appt-status confirmed">Confirmada</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Alertas recientes</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="padding:12px;background:rgba(232,85,85,0.05);border:1px solid rgba(232,85,85,0.15);border-radius:10px">
+                <div style="font-size:12px;font-weight:600;color:var(--danger);margin-bottom:3px">⚠ Alergia — Penicilina</div>
+                <div style="font-size:11px;color:var(--text2)">Carlos Peña · Cita 11:30am</div>
+              </div>
+              <div style="padding:12px;background:rgba(240,165,0,0.05);border:1px solid rgba(240,165,0,0.15);border-radius:10px">
+                <div style="font-size:12px;font-weight:600;color:var(--warning);margin-bottom:3px">⏰ Implante vencimiento</div>
+                <div style="font-size:11px;color:var(--text2)">Juan Suárez · Control 30 días</div>
+              </div>
+              <div style="padding:12px;background:rgba(26,108,246,0.05);border:1px solid rgba(26,108,246,0.12);border-radius:10px">
+                <div style="font-size:12px;font-weight:600;color:var(--blue);margin-bottom:3px">💊 Prescripción activa</div>
+                <div style="font-size:11px;color:var(--text2)">Ana López · Ibuprofeno 400mg</div>
+              </div>
+              <div style="padding:12px;background:rgba(13,185,126,0.05);border:1px solid rgba(13,185,126,0.15);border-radius:10px">
+                <div style="font-size:12px;font-weight:600;color:var(--success);margin-bottom:3px">✓ Tratamiento completado</div>
+                <div style="font-size:11px;color:var(--text2)">María Rodríguez · Ortodoncia 18m</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATIENTS -->
+      <div class="screen" id="screen-patients">
+        <div class="flex-between" style="margin-bottom:20px">
+          <div>
+            <div class="section-title">Gestión de Pacientes</div>
+            <div class="section-sub">248 pacientes registrados · 31 tratamientos activos</div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-secondary">Filtros</button>
+            <button class="btn btn-primary">+ Nuevo paciente</button>
+          </div>
+        </div>
+        <div class="card">
+          <table class="patient-table">
+            <thead><tr><th>PACIENTE</th><th>EDAD</th><th>TRATAMIENTO</th><th>PROGRESO</th><th>ÚLTIMA VISITA</th><th>ESTADO</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><div class="patient-row-avatar"><div class="p-avatar" style="background:#1a6cf6">MR</div><div><div class="p-name">María Rodríguez</div><div class="p-id">#001234</div></div></div></td><td style="font-size:13px;color:var(--text2)">34</td><td><span class="p-badge ortho">Ortodoncia</span></td><td><div class="p-progress"><div class="prog-bar"><div class="prog-fill" style="width:82%"></div></div><span class="prog-val">82%</span></div></td><td style="font-size:12px;color:var(--text3)">May 8, 2026</td><td><span class="tag tag-green">Activo</span></td><td><button class="btn btn-ghost" style="padding:5px 10px;font-size:12px" onclick="navigate('profile',null)">Ver perfil →</button></td></tr>
+              <tr><td><div class="patient-row-avatar"><div class="p-avatar" style="background:#0db97e">JS</div><div><div class="p-name">Juan Suárez</div><div class="p-id">#001235</div></div></div></td><td style="font-size:13px;color:var(--text2)">42</td><td><span class="p-badge implant">Implante</span></td><td><div class="p-progress"><div class="prog-bar"><div class="prog-fill" style="width:45%"></div></div><span class="prog-val">45%</span></div></td><td style="font-size:12px;color:var(--text3)">May 9, 2026</td><td><span class="tag tag-blue">En proceso</span></td><td><button class="btn btn-ghost" style="padding:5px 10px;font-size:12px" onclick="navigate('implants',null)">Ver implante →</button></td></tr>
+              <tr><td><div class="patient-row-avatar"><div class="p-avatar" style="background:#f0a500">AL</div><div><div class="p-name">Ana López</div><div class="p-id">#001236</div></div></div></td><td style="font-size:13px;color:var(--text2)">28</td><td><span class="p-badge general">Blanqueamiento</span></td><td><div class="p-progress"><div class="prog-bar"><div class="prog-fill" style="width:60%"></div></div><span class="prog-val">60%</span></div></td><td style="font-size:12px;color:var(--text3)">May 7, 2026</td><td><span class="tag tag-green">Activo</span></td><td><button class="btn btn-ghost" style="padding:5px 10px;font-size:12px">Ver perfil →</button></td></tr>
+              <tr><td><div class="patient-row-avatar"><div class="p-avatar" style="background:#e85555">CP</div><div><div class="p-name">Carlos Peña</div><div class="p-id">#001237</div></div></div></td><td style="font-size:13px;color:var(--text2)">55</td><td><span class="p-badge urgent">Emergencia</span></td><td><div class="p-progress"><div class="prog-bar"><div class="prog-fill" style="width:10%;background:var(--danger)"></div></div><span class="prog-val">10%</span></div></td><td style="font-size:12px;color:var(--text3)">May 11, 2026</td><td><span class="tag tag-red">Urgente</span></td><td><button class="btn btn-ghost" style="padding:5px 10px;font-size:12px">Ver perfil →</button></td></tr>
+              <tr><td><div class="patient-row-avatar"><div class="p-avatar" style="background:#8b5cf6">LG</div><div><div class="p-name">Luisa García</div><div class="p-id">#001238</div></div></div></td><td style="font-size:13px;color:var(--text2)">39</td><td><span class="p-badge implant">Endodoncia</span></td><td><div class="p-progress"><div class="prog-bar"><div class="prog-fill" style="width:30%"></div></div><span class="prog-val">30%</span></div></td><td style="font-size:12px;color:var(--text3)">May 5, 2026</td><td><span class="tag tag-blue">En proceso</span></td><td><button class="btn btn-ghost" style="padding:5px 10px;font-size:12px">Ver perfil →</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CALENDAR -->
+      <div class="screen" id="screen-calendar">
+        <div class="section-title">Agenda</div>
+        <div class="section-sub">Mayo 2026 · 34 citas programadas</div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">← Mayo 2026 →</div>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Hoy — 11 Mayo</div><button class="btn btn-primary" style="padding:6px 14px;font-size:12px">+ Agendar</button></div>
+            <div class="appt-list">
+              <div class="appt-item"><div class="appt-time">08:30</div><div class="appt-avatar" style="background:#1a6cf6">MR</div><div class="appt-info"><div class="appt-name">María Rodríguez</div><div class="appt-type">Revisión ortodoncia · 45 min</div></div><span class="appt-status confirmed">✓</span></div>
+              <div class="appt-item"><div class="appt-time">09:15</div><div class="appt-avatar" style="background:#0db97e">JS</div><div class="appt-info"><div class="appt-name">Juan Suárez</div><div class="appt-type">Implante Fase 2 · 90 min</div></div><span class="appt-status confirmed">✓</span></div>
+              <div class="appt-item"><div class="appt-time">11:30</div><div class="appt-avatar" style="background:#e85555">CP</div><div class="appt-info"><div class="appt-name">Carlos Peña</div><div class="appt-type">Emergencia · dolor molar</div></div><span class="appt-status cancelled">!</span></div>
+              <div class="appt-item"><div class="appt-time">14:00</div><div class="appt-avatar" style="background:#8b5cf6">LG</div><div class="appt-info"><div class="appt-name">Luisa García</div><div class="appt-type">Endodoncia #36 · 120 min</div></div><span class="appt-status pending">~</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DENTAL CHART -->
+      <div class="screen" id="screen-dental">
+        <div class="section-title">Odontograma Digital</div>
+        <div class="section-sub">María Rodríguez · #001234 · Última actualización: Mayo 8, 2026</div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Mapa dental interactivo</div></div>
+            <div class="dental-chart-container" id="dentalChart"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Notas clínicas</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="padding:12px;background:rgba(232,85,85,0.05);border:1px solid rgba(232,85,85,0.15);border-radius:10px"><div style="font-size:12px;font-weight:600;color:var(--danger);margin-bottom:3px">Diente #36 — Caries profunda</div><div style="font-size:11px;color:var(--text2)">Requiere endodoncia. Programado Mayo 14.</div></div>
+              <div style="padding:12px;background:rgba(26,108,246,0.05);border:1px solid rgba(26,108,246,0.12);border-radius:10px"><div style="font-size:12px;font-weight:600;color:var(--blue);margin-bottom:3px">Dientes #13, #23 — Corona</div><div style="font-size:11px;color:var(--text2)">Coronas colocadas Enero 2025. Estado óptimo.</div></div>
+              <div style="padding:12px;background:rgba(13,185,126,0.05);border:1px solid rgba(13,185,126,0.15);border-radius:10px"><div style="font-size:12px;font-weight:600;color:var(--success);margin-bottom:3px">Resto de dentadura — Saludable</div><div style="font-size:11px;color:var(--text2)">Limpieza profunda realizada. Sin hallazgos.</div></div>
+              <div style="margin-top:8px"><button class="btn btn-primary" style="width:100%">+ Agregar nota clínica</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI ASSISTANT -->
+      <div class="screen" id="screen-ai">
+        <div class="section-title">Asistente IA Dental</div>
+        <div class="section-sub">Powered by Claude · Sugerencias clínicas inteligentes en tiempo real</div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Chat clínico — IA</div><span class="tag tag-blue">Claude Sonnet</span></div>
+            <div class="ai-chat">
+              <div class="ai-messages" id="aiMessages">
+                <div class="msg"><div class="msg-avatar ai">AI</div><div class="msg-bubble ai">Hola Dr. García. Tengo acceso al historial completo de sus pacientes. ¿En qué puedo ayudarle hoy?</div></div>
+                <div class="msg user"><div class="msg-avatar user">DG</div><div class="msg-bubble user">Resumen del paciente Juan Suárez antes de su cita de implante</div></div>
+                <div class="msg"><div class="msg-avatar ai">AI</div><div class="msg-bubble ai"><strong>Juan Suárez, 42 años</strong> — Implante molar inferior derecho #46.<br><br>✅ Fase 1 completada: extracción + injerto óseo (Feb 2026)<br>🔄 Fase actual: oseointegración (45% completada)<br>⚠️ Sin alergias conocidas. Toma metformina.<br><br>Recomendación: verificar densidad ósea antes de colocar el pilar. Siguiente fase estimada: Julio 2026.</div></div>
+              </div>
+              <div class="ai-input-row">
+                <input class="ai-input" id="aiInput" placeholder="Pregunta sobre un paciente, tratamiento, diagnóstico..." onkeydown="if(event.key==='Enter')sendAI()">
+                <button class="ai-send" onclick="sendAI()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-header"><div class="card-title">Sugerencias IA de hoy</div></div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="padding:10px 12px;background:var(--blue-pale);border-radius:10px;cursor:pointer" onclick="document.getElementById('aiInput').value='¿Cuál es el plan de tratamiento recomendado para Carlos Peña?'">
+                  <div style="font-size:12px;font-weight:500;color:var(--blue)">Plan de tratamiento — Carlos Peña</div>
+                  <div style="font-size:11px;color:var(--text3)">Consulta generada automáticamente</div>
+                </div>
+                <div style="padding:10px 12px;background:rgba(13,185,126,0.05);border:1px solid rgba(13,185,126,0.15);border-radius:10px;cursor:pointer" onclick="document.getElementById('aiInput').value='Análisis de evolución de ortodoncia de María Rodríguez'">
+                  <div style="font-size:12px;font-weight:500;color:var(--success)">Evolución ortodoncia — María R.</div>
+                  <div style="font-size:11px;color:var(--text3)">Reporte de progreso disponible</div>
+                </div>
+                <div style="padding:10px 12px;background:rgba(240,165,0,0.05);border:1px solid rgba(240,165,0,0.15);border-radius:10px;cursor:pointer" onclick="document.getElementById('aiInput').value='Estadísticas de la clínica este mes'">
+                  <div style="font-size:12px;font-weight:500;color:var(--warning)">Estadísticas clínica — Mayo</div>
+                  <div style="font-size:11px;color:var(--text3)">Reporte mensual listo</div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">Análisis predictivo</div></div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div class="flex-between"><span style="font-size:12px;color:var(--text2)">Riesgo de cancelación hoy</span><span style="font-size:12px;font-weight:600;color:var(--warning)">18%</span></div>
+                <div class="flex-between"><span style="font-size:12px;color:var(--text2)">Pacientes en riesgo abandono</span><span style="font-size:12px;font-weight:600;color:var(--danger)">3</span></div>
+                <div class="flex-between"><span style="font-size:12px;color:var(--text2)">Tratamientos listos para cerrar</span><span style="font-size:12px;font-weight:600;color:var(--success)">7</span></div>
+                <div class="flex-between"><span style="font-size:12px;color:var(--text2)">Score de salud del mes</span><span style="font-size:12px;font-weight:600;color:var(--blue)">87/100</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BILLING -->
+      <div class="screen" id="screen-billing">
+        <div class="flex-between" style="margin-bottom:20px">
+          <div><div class="section-title">Facturación & Pagos</div><div class="section-sub">Mayo 2026 · $14.2M COP en ingresos</div></div>
+          <button class="btn btn-primary">+ Nueva factura</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-top"><div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div><span class="kpi-trend up">↑ 22%</span></div><div class="kpi-value">$14.2M</div><div class="kpi-label">Pagado este mes</div></div>
+          <div class="kpi-card"><div class="kpi-top"><div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><span class="kpi-trend up">↑ 5%</span></div><div class="kpi-value">$2.8M</div><div class="kpi-label">Pendiente de cobro</div></div>
+          <div class="kpi-card"><div class="kpi-top"><div class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div></div><div class="kpi-value">34</div><div class="kpi-label">Facturas emitidas</div></div>
+          <div class="kpi-card"><div class="kpi-top"><div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div></div><div class="kpi-value">$416K</div><div class="kpi-label">Ticket promedio</div></div>
+        </div>
+        <div class="card" style="margin-top:0">
+          <div class="card-header"><div class="card-title">Facturas recientes</div></div>
+          <div class="invoice-list">
+            <div class="invoice-item"><div class="inv-icon" style="background:rgba(13,185,126,0.1)"><svg viewBox="0 0 24 24" fill="none" stroke="#0db97e" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="inv-info"><div class="inv-id">FAC-2026-0341</div><div class="inv-patient">María Rodríguez · Ortodoncia mes 18</div></div><div><div class="inv-amount">$980,000</div><div class="inv-date">May 8</div></div><span class="inv-status paid">Pagado</span></div>
+            <div class="invoice-item"><div class="inv-icon" style="background:rgba(240,165,0,0.1)"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a500" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="inv-info"><div class="inv-id">FAC-2026-0340</div><div class="inv-patient">Juan Suárez · Implante Fase 2</div></div><div><div class="inv-amount">$2,400,000</div><div class="inv-date">May 9</div></div><span class="inv-status pending">Pendiente</span></div>
+            <div class="invoice-item"><div class="inv-icon" style="background:rgba(13,185,126,0.1)"><svg viewBox="0 0 24 24" fill="none" stroke="#0db97e" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="inv-info"><div class="inv-id">FAC-2026-0339</div><div class="inv-patient">Ana López · Blanqueamiento completo</div></div><div><div class="inv-amount">$680,000</div><div class="inv-date">May 7</div></div><span class="inv-status paid">Pagado</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="screen" id="screen-analytics">
+        <div class="section-title">Analytics & Reportes</div>
+        <div class="section-sub">Rendimiento clínico · Mayo 2026</div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-top"><div class="kpi-icon blue"></div><span class="kpi-trend up">↑ 18%</span></div><div class="kpi-value">$14.2M</div><div class="kpi-label">Ingresos mes</div></div>
+          <div class="kpi-card"><div class="kpi-top"><div class="kpi-icon green"></div><span class="kpi-trend up">↑ 8%</span></div><div class="kpi-value">248</div><div class="kpi-label">Pacientes activos</div></div>
+          <div class="kpi-card"><div class="kpi-top"><div class="kpi-icon amber"></div><span class="kpi-trend up">↑ 4%</span></div><div class="kpi-value">96%</div><div class="kpi-label">Satisfacción</div></div>
+          <div class="kpi-card"><div class="kpi-top"><div class="kpi-icon red"></div><span class="kpi-trend down">↓ 2%</span></div><div class="kpi-value">4.2%</div><div class="kpi-label">Cancelaciones</div></div>
+        </div>
+        <div class="dash-grid">
+          <div class="card span2">
+            <div class="card-header"><div class="card-title">Ingresos mensuales 2026</div></div>
+            <div class="analytics-big" id="analyticsChart"></div>
+            <div class="month-labels" id="analyticsLabels"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Top tratamientos</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="flex-between"><span style="font-size:13px;color:var(--text2)">🦷 Ortodoncia</span><span style="font-size:13px;font-weight:600;color:var(--navy)">38%</span></div>
+              <div class="flex-between"><span style="font-size:13px;color:var(--text2)">🔩 Implantes</span><span style="font-size:13px;font-weight:600;color:var(--navy)">26%</span></div>
+              <div class="flex-between"><span style="font-size:13px;color:var(--text2)">✨ Blanqueamiento</span><span style="font-size:13px;font-weight:600;color:var(--navy)">18%</span></div>
+              <div class="flex-between"><span style="font-size:13px;color:var(--text2)">🩺 Endodoncia</span><span style="font-size:13px;font-weight:600;color:var(--navy)">12%</span></div>
+              <div class="flex-between"><span style="font-size:13px;color:var(--text2)">🧹 Limpieza</span><span style="font-size:13px;font-weight:600;color:var(--navy)">6%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMPLANT TRACKER -->
+      <div class="screen" id="screen-implants">
+        <div class="section-title">Seguimiento de Implantes</div>
+        <div class="section-sub">Juan Suárez · #001235 · Implante Molar #46</div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Progreso del tratamiento</div>
+              <span class="tag tag-blue">45% completado</span>
+            </div>
+            <div style="margin-bottom:20px">
+              <div style="height:8px;background:rgba(26,108,246,0.1);border-radius:4px;overflow:hidden;margin-bottom:8px">
+                <div style="height:100%;width:45%;background:linear-gradient(to right,var(--blue),var(--blue2));border-radius:4px;transition:width 1s"></div>
+              </div>
+              <div class="flex-between"><span style="font-size:11px;color:var(--text3)">Inicio: Feb 2026</span><span style="font-size:11px;color:var(--text3)">Fin estimado: Nov 2026</span></div>
+            </div>
+            <div class="implant-timeline">
+              <div class="implant-step done">
+                <div class="implant-line"><div class="implant-dot"></div><div class="implant-connector"></div></div>
+                <div class="implant-content"><div class="implant-title">✓ Extracción y limpieza</div><div class="implant-date">Febrero 5, 2026</div><div class="implant-note">Extracción del molar #46. Limpieza del alveolo. Sin complicaciones.</div></div>
+              </div>
+              <div class="implant-step done">
+                <div class="implant-line"><div class="implant-dot"></div><div class="implant-connector"></div></div>
+                <div class="implant-content"><div class="implant-title">✓ Injerto óseo</div><div class="implant-date">Febrero 20, 2026</div><div class="implant-note">Injerto de hueso autólogo. Densidad 82%. Cicatrización excelente.</div></div>
+              </div>
+              <div class="implant-step active">
+                <div class="implant-line"><div class="implant-dot"></div><div class="implant-connector"></div></div>
+                <div class="implant-content"><div class="implant-title">⏳ Oseointegración (en curso)</div><div class="implant-date">Iniciada: Marzo 2026 · ~60 días restantes</div><div class="implant-note">Integración del implante Straumann BL 4.1mm. Control radiográfico: mayo 11.</div></div>
+              </div>
+              <div class="implant-step pending">
+                <div class="implant-line"><div class="implant-dot"></div><div class="implant-connector"></div></div>
+                <div class="implant-content"><div class="implant-title">Colocación del pilar</div><div class="implant-date">Estimado: Julio 2026</div><div class="implant-note">Pilar zirconia personalizado. Toma de impresión digital.</div></div>
+              </div>
+              <div class="implant-step pending">
+                <div class="implant-line"><div class="implant-dot"></div></div>
+                <div class="implant-content" style="padding-bottom:0"><div class="implant-title">Corona definitiva</div><div class="implant-date">Estimado: Octubre–Noviembre 2026</div><div class="implant-note">Corona cerámica E.max. Color A2. Ajuste oclusal final.</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-header"><div class="card-title">Evolución sonrisa</div></div>
+              <div class="smile-timeline">
+                <div class="smile-phase"><div class="smile-img"><svg viewBox="0 0 60 60" fill="none" stroke="#1a6cf6" stroke-width="1.5"><circle cx="30" cy="30" r="20"/><path d="M22 35 Q30 28 38 35"/><circle cx="24" cy="26" r="2" fill="#1a6cf6"/><circle cx="36" cy="26" r="2" fill="#1a6cf6"/></svg></div><div class="smile-date">Feb 2026</div><div class="smile-progress">Inicio</div></div>
+                <div class="smile-phase"><div class="smile-img active"><svg viewBox="0 0 60 60" fill="none" stroke="#1a6cf6" stroke-width="1.5"><circle cx="30" cy="30" r="20"/><path d="M22 34 Q30 40 38 34"/><circle cx="24" cy="26" r="2" fill="#1a6cf6"/><circle cx="36" cy="26" r="2" fill="#1a6cf6"/></svg></div><div class="smile-date">May 2026</div><div class="smile-progress">45%</div></div>
+                <div class="smile-phase"><div class="smile-img" style="opacity:0.4"><svg viewBox="0 0 60 60" fill="none" stroke="#1a6cf6" stroke-width="1.5"><circle cx="30" cy="30" r="20"/><path d="M20 33 Q30 43 40 33"/></svg></div><div class="smile-date">Nov 2026</div><div class="smile-progress">Final</div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">Detalles del implante</div></div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="font-size:12px;color:var(--text3)">Marca</span><span style="font-size:12px;font-weight:500">Straumann BL</span></div>
+                <div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="font-size:12px;color:var(--text3)">Diámetro</span><span style="font-size:12px;font-weight:500">4.1 mm</span></div>
+                <div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="font-size:12px;color:var(--text3)">Longitud</span><span style="font-size:12px;font-weight:500">10 mm</span></div>
+                <div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="font-size:12px;color:var(--text3)">Material pilar</span><span style="font-size:12px;font-weight:500">Zirconia</span></div>
+                <div class="flex-between" style="padding:8px 0"><span style="font-size:12px;color:var(--text3)">Torque inicial</span><span style="font-size:12px;font-weight:500">35 Ncm</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATIENT PROFILE -->
+      <div class="screen" id="screen-profile">
+        <div class="profile-hero">
+          <div class="profile-hero-content">
+            <div class="profile-big-avatar">MR</div>
+            <div class="profile-meta">
+              <div class="profile-name">María Rodríguez</div>
+              <div class="profile-id">#001234 · 34 años · Medellín, Colombia</div>
+              <div class="profile-tags">
+                <span class="profile-tag">Ortodoncia activa</span>
+                <span class="profile-tag">Sin alergias</span>
+                <span class="profile-tag">Seguro Sura</span>
+              </div>
+            </div>
+            <div class="profile-stats">
+              <div class="p-stat"><div class="p-stat-val">18</div><div class="p-stat-lab">meses tto</div></div>
+              <div class="p-stat"><div class="p-stat-val">82%</div><div class="p-stat-lab">progreso</div></div>
+              <div class="p-stat"><div class="p-stat-val">24</div><div class="p-stat-lab">visitas</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Historia clínica</div><button class="btn btn-secondary" style="padding:6px 12px;font-size:12px">Editar</button></div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="font-size:12px;color:var(--text3)">Fecha nacimiento</span><span style="font-size:12px;font-weight:500">15 Mar 1992</span></div>
+              <div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="font-size:12px;color:var(--text3)">Teléfono</span><span style="font-size:12px;font-weight:500">+57 300 555 1234</span></div>
+              <div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="font-size:12px;color:var(--text3)">Email</span><span style="font-size:12px;font-weight:500">m.rodriguez@gmail.com</span></div>
+              <div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="font-size:12px;color:var(--text3)">Seguro</span><span style="font-size:12px;font-weight:500">Sura Plan Dental Oro</span></div>
+              <div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--border)"><span style="font-size:12px;color:var(--text3)">Alergias</span><span class="tag tag-green">Ninguna</span></div>
+              <div class="flex-between" style="padding:8px 0"><span style="font-size:12px;color:var(--text3)">Medicamentos</span><span style="font-size:12px;font-weight:500">Ninguno</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Tratamiento activo</div><span class="tag tag-green">En curso</span></div>
+            <div style="text-align:center;padding:12px 0 16px">
+              <div style="font-size:42px;font-weight:300;color:var(--blue);letter-spacing:-2px">82%</div>
+              <div style="font-size:12px;color:var(--text3);margin-bottom:16px">Ortodoncia convencional · Mes 18 de 22</div>
+              <div style="height:8px;background:rgba(26,108,246,0.1);border-radius:4px;overflow:hidden;margin-bottom:16px">
+                <div style="height:100%;width:82%;background:linear-gradient(to right,var(--blue),var(--blue2));border-radius:4px"></div>
+              </div>
+              <div style="display:flex;justify-content:center;gap:12px">
+                <div style="text-align:center"><div style="font-size:16px;font-weight:500;color:var(--navy)">Feb 2025</div><div style="font-size:10px;color:var(--text3)">Inicio</div></div>
+                <div style="font-size:20px;color:var(--text3)">→</div>
+                <div style="text-align:center"><div style="font-size:16px;font-weight:500;color:var(--success)">Ago 2026</div><div style="font-size:10px;color:var(--text3)">Fin estimado</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="bottom-nav" id="bottomNav">
+  <div class="bottom-nav-items">
+    <div class="bnav-item active" onclick="navigate('dashboard',this);setBottomNav(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Inicio</span>
+    </div>
+    <div class="bnav-item" onclick="navigate('patients',this);setBottomNav(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>Pacientes</span>
+    </div>
+    <div class="bnav-item" onclick="navigate('calendar',this);setBottomNav(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Agenda</span>
+    </div>
+    <div class="bnav-item" onclick="navigate('ai',this);setBottomNav(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 1 8 8c0 5-6 12-8 12S4 15 4 10a8 8 0 0 1 8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>IA</span>
+    </div>
+    <div class="bnav-item" onclick="navigate('billing',this);setBottomNav(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>Pagos</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// LOGIN
+function setLoginTab(el) {
+  el.closest('.login-tabs').querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function doLogin() {
+  const btn = document.querySelector('.login-btn');
+  btn.textContent = 'Iniciando sesión...';
+  btn.style.opacity = '0.8';
+  setTimeout(() => {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('appShell').style.display = 'flex';
+    initCharts();
+    buildCalendar();
+    buildDentalChart();
+  }, 800);
+}
+
+// NAVIGATION
+const titles = {
+  dashboard: ['Dashboard', 'Lunes, 11 de Mayo 2026'],
+  patients: ['Pacientes', '248 registrados · 31 activos'],
+  calendar: ['Agenda', 'Mayo 2026'],
+  dental: ['Odontograma', 'María Rodríguez · #001234'],
+  ai: ['Asistente IA', 'Powered by Claude Sonnet'],
+  billing: ['Facturación', 'Mayo 2026'],
+  analytics: ['Analytics', 'Rendimiento clínico'],
+  implants: ['Implantes', 'Juan Suárez · Molar #46'],
+  profile: ['Perfil de Paciente', 'María Rodríguez · #001234'],
+};
+
+function navigate(screen, navEl) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('screen-' + screen);
+  if (target) target.classList.add('active');
+  if (navEl) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    navEl.classList.add('active');
+  }
+  if (titles[screen]) {
+    document.getElementById('pageTitle').textContent = titles[screen][0];
+    document.getElementById('pageSubtitle').textContent = titles[screen][1];
+  }
+}
+
+// CHARTS
+function initCharts() {
+  const months = ['E','F','M','A','M','J','J','A','S','O','N','D'];
+  const revenue = [8.2,9.1,10.4,11.2,12.8,13.1,11.9,12.5,13.8,14.2,0,0];
+  const maxRev = Math.max(...revenue.filter(v=>v>0));
+
+  function buildChart(containerId, labelsId) {
+    const c = document.getElementById(containerId);
+    const l = document.getElementById(labelsId);
+    if (!c || !l) return;
+    c.innerHTML = '';
+    l.innerHTML = '';
+    months.forEach((m, i) => {
+      const bar = document.createElement('div');
+      bar.className = 'a-bar';
+      const h = revenue[i] > 0 ? Math.round((revenue[i]/maxRev)*100) : 8;
+      bar.style.height = h + '%';
+      bar.style.background = i === 4 ? 'linear-gradient(to top, #1a6cf6, #3b8bff)' : (revenue[i] > 0 ? 'linear-gradient(to top, rgba(26,108,246,0.4), rgba(59,139,255,0.7))' : 'rgba(26,108,246,0.08)');
+      c.appendChild(bar);
+      const lbl = document.createElement('div');
+      lbl.className = 'month-label';
+      lbl.textContent = m;
+      l.appendChild(lbl);
+    });
+  }
+
+  buildChart('revenueChart','revenueLabels');
+  buildChart('analyticsChart','analyticsLabels');
+}
+
+// CALENDAR
+function buildCalendar() {
+  const grid = document.getElementById('calGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const days = ['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'];
+  const apptDays = [3,7,8,11,14,15,18,21,22,25,28];
+  days.forEach(d => {
+    const h = document.createElement('div');
+    h.className = 'cal-header-day';
+    h.textContent = d;
+    grid.appendChild(h);
+  });
+  // May 2026 starts on Friday = index 4
+  for (let i = 0; i < 4; i++) {
+    const blank = document.createElement('div');
+    blank.className = 'cal-day other-month';
+    blank.textContent = 27 + i;
+    grid.appendChild(blank);
+  }
+  for (let d = 1; d <= 31; d++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-day' + (d === 11 ? ' today' : '') + (apptDays.includes(d) ? ' has-appt' : '');
+    cell.textContent = d;
+    grid.appendChild(cell);
+  }
+}
+
+// DENTAL CHART
+function buildDentalChart() {
+  const container = document.getElementById('dentalChart');
+  if (!container) return;
+
+  const upperTeeth = [
+    {n:18,s:'healthy'},{n:17,s:'healthy'},{n:16,s:'healthy'},{n:15,s:'treated'},
+    {n:14,s:'treated'},{n:13,s:'treated'},{n:12,s:'healthy'},{n:11,s:'healthy'},
+    {n:21,s:'healthy'},{n:22,s:'healthy'},{n:23,s:'treated'},{n:24,s:'healthy'},
+    {n:25,s:'treated'},{n:26,s:'healthy'},{n:27,s:'healthy'},{n:28,s:'missing'}
+  ];
+  const lowerTeeth = [
+    {n:48,s:'healthy'},{n:47,s:'healthy'},{n:46,s:'implant'},{n:45,s:'healthy'},
+    {n:44,s:'healthy'},{n:43,s:'healthy'},{n:42,s:'healthy'},{n:41,s:'healthy'},
+    {n:31,s:'healthy'},{n:32,s:'healthy'},{n:33,s:'healthy'},{n:34,s:'healthy'},
+    {n:35,s:'cavity'},{n:36,s:'cavity'},{n:37,s:'healthy'},{n:38,s:'healthy'}
+  ];
+
+  const makeRow = (teeth) => {
+    const row = document.createElement('div');
+    row.className = 'tooth-row';
+    teeth.forEach(t => {
+      const tooth = document.createElement('div');
+      tooth.className = `tooth ${t.s}`;
+      const icon = {healthy:'●',treated:'◆',cavity:'✕',implant:'⊕',missing:'○'}[t.s];
+      tooth.innerHTML = `<span style="font-size:10px">${icon}</span><span class="tooth-num">${t.n}</span>`;
+      tooth.title = `Diente #${t.n} — ${t.s}`;
+      row.appendChild(tooth);
+    });
+    return row;
+  };
+
+  container.appendChild(makeRow(upperTeeth));
+
+  const divLabel = document.createElement('div');
+  divLabel.className = 'tooth-row-label';
+  divLabel.style.cssText = 'margin:8px 0 2px;font-size:9px;color:var(--text3);letter-spacing:2px;width:100%;text-align:center';
+  divLabel.textContent = '─────── SUPERIOR / INFERIOR ───────';
+  container.appendChild(divLabel);
+
+  container.appendChild(makeRow(lowerTeeth));
+
+  const legend = document.createElement('div');
+  legend.className = 'chart-legend';
+  legend.innerHTML = `
+    <div class="leg-item"><div class="leg-dot" style="background:rgba(13,185,126,0.5)"></div>Sano</div>
+    <div class="leg-item"><div class="leg-dot" style="background:rgba(26,108,246,0.5)"></div>Tratado</div>
+    <div class="leg-item"><div class="leg-dot" style="background:rgba(232,85,85,0.5)"></div>Caries</div>
+    <div class="leg-item"><div class="leg-dot" style="background:rgba(240,165,0,0.5)"></div>Implante</div>
+    <div class="leg-item"><div class="leg-dot" style="background:rgba(143,163,184,0.3)"></div>Ausente</div>
+  `;
+  container.appendChild(legend);
+}
+
+// AI CHAT
+const aiResponses = [
+  "Basándome en el historial clínico, recomiendo verificar el torque del implante antes de la cita de hoy. El paciente Juan Suárez tiene 45% de oseointegración confirmada por las últimas radiografías.",
+  "El análisis predictivo indica que María Rodríguez completará su tratamiento de ortodoncia en agosto 2026, 2 meses antes de lo estimado inicialmente. Excelente progreso.",
+  "He detectado que Carlos Peña no asistió a su última cita de control. Recomiendo contacto inmediato — el sistema ya generó un recordatorio por WhatsApp.",
+  "Las estadísticas de mayo muestran un incremento del 22% en ingresos. El tratamiento más solicitado este mes fue blanqueamiento (18 casos nuevos).",
+];
+let aiIdx = 0;
+
+function sendAI() {
+  const input = document.getElementById('aiInput');
+  const msgs = document.getElementById('aiMessages');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const userMsg = document.createElement('div');
+  userMsg.className = 'msg user';
+  userMsg.innerHTML = `<div class="msg-avatar user">DG</div><div class="msg-bubble user">${text}</div>`;
+  msgs.appendChild(userMsg);
+  input.value = '';
+
+  setTimeout(() => {
+    const typing = document.createElement('div');
+    typing.className = 'msg';
+    typing.id = 'typing';
+    typing.innerHTML = `<div class="msg-avatar ai">AI</div><div class="msg-bubble ai" style="color:var(--text3)">Analizando datos clínicos...</div>`;
+    msgs.appendChild(typing);
+    msgs.scrollTop = msgs.scrollHeight;
+
+    setTimeout(() => {
+      document.getElementById('typing')?.remove();
+      const aiMsg = document.createElement('div');
+      aiMsg.className = 'msg';
+      aiMsg.innerHTML = `<div class="msg-avatar ai">AI</div><div class="msg-bubble ai">${aiResponses[aiIdx % aiResponses.length]}</div>`;
+      msgs.appendChild(aiMsg);
+      msgs.scrollTop = msgs.scrollHeight;
+      aiIdx++;
+    }, 1200);
+  }, 100);
+  msgs.scrollTop = msgs.scrollHeight;
+function setBottomNav(el) {
+  document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// SERVICE WORKER
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
